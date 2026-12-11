@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haroon Rafiq | Creative Developer Portfolio</title>
+<style>
+:root{--wine:#480a1b;--ink:#0d0b0c;--paper:#fff2dd;--pink:#fb91a9;--line:#453239}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:1.1rem/1.55 "DM Sans",Arial,sans-serif}
+a{color:inherit;text-underline-offset:5px}
+a:hover,summary:hover{color:var(--pink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:6px}
+header,nav,.links,footer{display:flex;align-items:center;justify-content:space-between}
+header,section,footer{width:min(88%,1380px);margin:auto}
+header{height:88px;border-bottom:1px solid var(--line)}
+nav,.links{gap:clamp(18px,3.2vw,54px);font-size:1rem}
+header a,.links a{text-decoration:none;font-weight:600}
+.logo{font:bold 1.85rem Arial;letter-spacing:-.09em}
+.logo span{color:var(--pink)}
+.contact,.cta{border:1px solid;border-radius:100px;padding:10px 24px}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;min-height:clamp(590px,78svh,900px);padding:4vw 0}
+.intro{position:relative;z-index:1}
+.mono,small,dt{font:600 .86rem/1.6 "IBM Plex Mono",Consolas,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--pink)}
+.mono::before{content:'// ';color:#c34c6b}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-family:"Archivo Black","Arial Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.078em;line-height:.86;font-weight:1000}
+h1{font-size:min(11.2vw,176px);margin:26px 0 30px;-webkit-text-stroke:.024em}
+h1 span{display:block;color:var(--pink)}
+.lede{max-width:455px;color:#dccfd0;font-size:clamp(1rem,1.4vw,1.3rem)}
+.links{justify-content:flex-start;margin-top:32px}
+.cta{background:var(--paper);color:var(--ink);padding:14px 28px;border:0;box-shadow:5px 5px #791632;transition:.2s}
+.cta:hover{transform:translate(3px,3px);box-shadow:2px 2px #791632;color:var(--wine)}
+.links a:last-child{text-decoration:underline}
+.stage{position:relative;isolation:isolate}
+.stage:before{content:"";position:absolute;inset:-4% -5%;background:radial-gradient(ellipse,#4b081baa,transparent 66%);z-index:-1}
+canvas{width:100%;display:block;aspect-ratio:1;transition:transform .4s}
+canvas:hover{transform:rotate(3deg) scale(1.025)}
+.strip{overflow:hidden;background:var(--wine);border-block:1px solid #77223b;padding:16px 0}
+.track,.track div{display:flex;flex:none;align-items:center;white-space:nowrap}
+.track{width:max-content;animation:run 38s linear infinite}
+.track div{font:bold clamp(1.15rem,2vw,2rem) Arial;letter-spacing:-.04em;text-transform:uppercase}
+.track b{margin:0 3vw;color:var(--pink)}
+@keyframes run{to{transform:translateX(-50%)}}
+.strip:hover .track{animation-play-state:paused}
+section:not(.hero){padding:clamp(70px,8vw,140px) 0}
+h2{font-size:clamp(3rem,7vw,7rem);margin-bottom:48px}
+h2 span{color:var(--pink)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:22px;cursor:pointer;padding:25px 0;font-size:clamp(1.25rem,3vw,3.1rem);font-weight:bold;letter-spacing:-.045em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font:normal 2rem monospace;color:var(--pink)}
+details[open] summary:after{content:"-"}
+.preview{display:flex;gap:4vw;padding-bottom:38px;align-items:center;animation:appear .35s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}}
+.preview p{max-width:600px;margin:12px 0;color:#dfd2d6}
+.tile{flex:0 0 32%;display:grid;place-items:center;min-height:170px;background:repeating-radial-gradient(ellipse at bottom left,#63112b 0 1px,transparent 2px 14px),var(--wine);border-radius:14px;font:bold clamp(1.7rem,3.5vw,3rem) monospace}
+details:nth-of-type(2) .tile{background:repeating-linear-gradient(115deg,#34121b 0 12px,#4e1629 13px 14px)}
+details:nth-of-type(3) .tile{background:linear-gradient(45deg,#300b15,#7a1836)}
+.sub{background:#1b1115}
+dt{margin-bottom:6px}
+dd{margin-bottom:22px}
+.email{font-size:clamp(1.2rem,4.5vw,4rem);letter-spacing:-.045em}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:.95rem}
+#cursor{position:fixed;top:0;left:0;width:26px;height:26px;pointer-events:none;z-index:5;border:1px solid var(--pink);border-radius:100%;transition:scale .2s,opacity .2s;opacity:0}
+#cursor.active{scale:1.65;background:#fb91a922}
+@media(max-width:760px){
+header{height:70px}nav{font-size:.9rem}.contact{padding:7px 13px}
+.hero{display:flex;flex-direction:column;align-items:stretch;padding:46px 0 16px}
+h1{font-size:18.8vw;margin:20px 0 24px}
+.stage{width:min(90%,390px);margin:12px auto 0}
+.links{margin-top:24px;gap:28px}
+dl{margin-top:34px}h2{margin-bottom:30px}.mono{font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}canvas:hover{transform:none}}
+
+.sub{
+  background:radial-gradient(ellipse at 98% 0%,#410919,transparent 49%),#180e12;
+  border-block:1px solid var(--line);
+}
+section#about{
+  min-height:100svh;
+  padding-block:clamp(84px,9vw,152px);
+}
+#about h2{margin:0 0 clamp(32px,4vw,68px);font-size:clamp(3.6rem,9vw,9rem)}
+.statement{font-size:clamp(1.55rem,2.65vw,2.9rem);letter-spacing:-.035em;line-height:1.26;max-width:36ch}
+.statement strong{font-weight:500;color:var(--pink)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:7vw;margin-block:clamp(48px,6vw,100px)}
+.story h3{font-size:clamp(1.45rem,2.2vw,2.3rem);letter-spacing:-.045em;margin-bottom:18px}
+.story p{color:#e2d3d3;line-height:1.78;max-width:54ch}
+.story p+p{margin-top:1.25em}
+.profile{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:5vw;border-top:1px solid #56303b;padding-top:clamp(32px,4vw,62px)}
+.profile dt{margin-bottom:12px}
+.profile dd{margin:0;line-height:1.65}
+@media(max-width:760px){
+  .profile,.story{grid-template-columns:1fr;gap:36px}
+  .profile{margin:0;gap:28px}
+  .story p,.profile dd{font-size:1.03rem}
+  nav{gap:14px}
+}
+</style>
+</head>
+<body id="top">
+<header><a href="#top" class="logo" aria-label="Haroon Rafiq home">HR<span>.</span></a><nav><a href="#work">Work</a><a href="#about">About me</a><a class="contact" href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero">
+<div class="intro">
+<p class="mono">Aspiring AI engineer</p>
+<h1>Haroon <span>Rafiq.</span></h1>
+<p class="lede">I'm an AI &amp; ML student from Srinagar. I build with Python, explore real-world data and take my camera along for the ride.</p>
+<div class="links"><a class="cta" href="#work">View my work</a><a href="https://github.com/Haroonml">GitHub</a></div>
+</div>
+<div class="stage"><canvas width="1200" height="1200" aria-label="Illustration of a smiling retro computer wearing maroon headphones"></canvas></div>
+</section>
+<div class="strip"><div class="track"><div>Python <b>&#10038;</b> Machine learning <b>&#10038;</b> Photography <b>&#10038;</b> Data analysis <b>&#10038;</b> Web development <b>&#10038;</b></div></div></div>
+<section id="work">
+<h2>Selected work<span>.</span></h2>
+<details open><summary>Campus AirWatch</summary>
+<div class="preview"><div class="tile" aria-hidden="true">PM&#8322;.&#8325;</div><div><small>Air quality &middot; Data visualization</small><p>How clean is the air around campus? I built an interactive explorer for fine particle pollution in Phagwara, Punjab, to make local PM2.5 levels easier to read.</p><a href="https://github.com/Haroonml/Campus-airwatch">View on GitHub</a></div></div></details>
+<details><summary>Forecast vs. Reality</summary><div class="preview"><div class="tile" aria-hidden="true">&deg;C</div><div><small>Python &middot; Data engineering</small><p>I wanted to see how closely weather forecasts matched what actually happened. I used Python to collect, transform and load the weather records for comparison.</p></div></div></details>
+<details><summary>House Price Prediction</summary><div class="preview"><div class="tile" aria-hidden="true">y = f(x)</div><div><small>Pandas &middot; Linear regression</small><p>I used floor area and bedroom count to estimate house prices. Checking those estimates against sales I set aside for testing showed me how much variation those two features miss.</p></div></div></details>
+</section>
+<div class="sub">
+<section id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About me<span>.</span></h2>
+  <p class="statement">I'm Haroon Rafiq, an AI &amp; ML student from <strong>Srinagar.</strong> I like figuring out why things work the way they do, especially when a result catches me by surprise.</p>
+  <div class="story">
+    <div>
+      <h3>What got me curious</h3>
+      <p>I'm studying for a BCA in Artificial Intelligence and Machine Learning at Lovely Professional University. One question from a house price prediction exercise has stayed with me. If two homes have almost the same floor area and the same number of bedrooms, why can their prices be so different?</p>
+      <p>It got me thinking about what my model could actually see. I could give it the size of a house, but how would I tell it about the neighbourhood or the view from a window?</p>
+      <p>That curiosity also shaped Campus AirWatch. I wanted to explore a question closer to my daily life and see what the air quality data around campus could tell me.</p>
+    </div>
+    <div>
+      <h3>Outside the classroom</h3>
+      <p>Photography is one of my favourite ways to slow down. I like how a small change in framing can turn a familiar place into something I want to look at twice.</p>
+      <p>I also love driving and following motorsports. Part of the fun for me is watching how a driver takes a corner and thinking about where they gained or lost time. When I'm home, I enjoy gaming too.</p>
+      <p>I'm also happy to spend time troubleshooting a technical problem. There's something satisfying about narrowing it down, trying one change at a time and finally understanding what went wrong.</p>
+    </div>
+  </div>
+  <dl class="profile">
+    <div><dt>My toolkit</dt><dd>Python, C, Pandas, NumPy, HTML, CSS and the basics of SQL</dd></div>
+    <div><dt>Certification</dt><dd>ITI certificate in Computer Operator and Programming Assistant (COPA)</dd></div>
+    <div><dt>What's next</dt><dd>After my BCA, I plan to pursue an MCA and work towards becoming an AI engineer.</dd></div>
+  </dl>
+</section>
+</div>
+<section id="contact"><h2>Let's talk<span>.</span></h2><a class="email" href="mailto:haroon1337@outlook.com">haroon1337@outlook.com</a><div class="links"><a href="https://www.linkedin.com/in/haroon-ml/">LinkedIn</a><a href="https://github.com/Haroonml">GitHub</a></div></section>
+</main>
+<footer>Haroon Rafiq <a href="#top">Back to top</a></footer>
+<div id="cursor"></div>
+<script>
+const track = document.querySelector('.track');
+const repeat = track.firstElementChild.cloneNode(true);
+repeat.setAttribute('aria-hidden','true');
+track.append(repeat);
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const dark = '#140d10', cream = '#fff0d6', rose = '#ff92a9', wine = '#480a1b';
+ctx.scale(2,2);
+function paint(fill,width=6,stroke=dark){
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(width){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+}
+function box(x,y,w,h,r,color,width,stroke){
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+  paint(color,width,stroke);
+}
+function oval(x,y,w,h,color,width,stroke){
+  ctx.beginPath();
+  ctx.ellipse(x,y,w,h,0,0,Math.PI*2);
+  paint(color,width,stroke);
+}
+function line(path,color=dark,width=6,fill){
+  const shape=new Path2D(path);
+  if(fill){ctx.fillStyle=fill;ctx.fill(shape);}
+  ctx.lineWidth=width;
+  ctx.strokeStyle=color;
+  ctx.stroke(shape);
+}
+function spark(x,y,size,color){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(size,size);
+  line('M0 -30 Q3 -3 23 0 Q3 3 0 30 Q-3 3 -23 0 Q-3 -3 0 -30 Z',color,2,color);
+  ctx.restore();
+}
+function draw(dx=0,dy=0){
+  ctx.clearRect(0,0,600,600);
+  ctx.lineJoin=ctx.lineCap='round';
+  oval(302,305,241,241,wine,0);
+  ctx.save();
+  ctx.clip();
+  for(let i=0;i<=600;i+=34){
+    line('M0 '+i+'h600 M'+i+' 0v600','#65213a',1);
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.translate(304,305);
+  ctx.rotate(-.13);
+  ctx.translate(-300,-300);
+  line('M435 391 C558 525 361 490 414 548 Q441 571 513 522',dark,14);
+  line('M435 391 C558 525 361 490 414 548 Q441 571 513 522',rose,5);
+  line('M120 291 C102 0 517 0 494 307',dark,46);
+  line('M120 291 C102 0 517 0 494 307','#971c41',32);
+  line('M111 254 C120 21 468 13 498 250',rose,6);
+  box(71,240,90,151,36,'#a12c50',8);
+  box(104,229,72,172,32,dark);
+  box(141,152,341,303,37,'#ae766a',9);
+  box(124,152,308,303,35,cream,8);
+  box(146,176,264,218,34,'#cf9e8b',5);
+  box(158,188,245,198,36,'#19151a',6);
+  line('M174 242 Q171 204 215 204','#65545c',7);
+  for(const x of [234,324]){
+    oval(x+dx,263+dy,13,32,rose,0);
+    oval(x+dx-3,248+dy,4,6,cream,0);
+  }
+  line('M247 315 Q275 357 314 315',rose,9);
+  line('M189 302l-6 11 M201 302l-6 11 M360 302l-6 11 M372 302l-6 11','#a73455',4);
+  box(154,411,106,12,6,dark,0);
+  oval(390,419,10,10,rose,4);
+  box(417,225,72,178,32,dark);
+  box(443,240,73,151,32,'#9b1d41',7);
+  box(468,256,55,120,27,wine,5);
+  line('M485 300l-9 15 9 15 M503 300l10 15 -10 15',rose,4);
+  box(169,456,212,31,9,'#bd8478',7);
+  box(144,475,259,27,12,cream,7);
+  ctx.restore();
+  spark(90,137,1.25,cream);
+  spark(52,185,.5,rose);
+  spark(525,81,.8,rose);
+  spark(527,437,1.35,cream);
+  spark(81,476,.85,rose);
+  line('M481 135l25 -25 M503 153l32 -12',cream,6);
+}
+draw();
+const cursor=document.querySelector('#cursor');
+if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  document.addEventListener('pointermove',event=>{
+    cursor.style.opacity=1;
+    cursor.style.left=event.clientX-13+'px';
+    cursor.style.top=event.clientY-13+'px';
+    cursor.classList.toggle('active',!!event.target.closest('a,summary'));
+    const rect=canvas.getBoundingClientRect();
+    if(rect.bottom>0)draw(14*Math.tanh((event.clientX-rect.left-rect.width/2)/300),10*Math.tanh((event.clientY-rect.top-rect.height/2)/200));
+  });
+  document.documentElement.addEventListener('pointerleave',()=>cursor.style.opacity=0);
+}
+</script>
+</body></html>
+
